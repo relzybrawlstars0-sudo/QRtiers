@@ -1,0 +1,65 @@
+                            <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RQTiers - Minecraft Tier List</title>
+    <style>
+        body { background: #12141a; color: white; font-family: sans-serif; margin: 0; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 20px; }
+        .tier-row { display: flex; background: #1c2029; margin: 10px 0; padding: 15px; border-radius: 8px; align-items: center; }
+        .player-name { flex: 1; font-weight: bold; }
+        .tier-badge { background: #333; padding: 4px 8px; border-radius: 4px; margin-right: 5px; font-size: 12px; }
+        .btn { cursor: pointer; background: #5865F2; color: white; border: none; padding: 10px 20px; border-radius: 5px; }
+        #admin-panel { display: none; background: #252a34; padding: 20px; margin-top: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>RQTiers</h1>
+    <button class="btn" onclick="openAdmin()">Админ панель</button>
+</div>
+
+<div id="admin-panel">
+    <h3>Админ панель</h3>
+    <input type="text" id="pName" placeholder="Имя игрока">
+    <input type="text" id="pTiers" placeholder="Киты (напр. Crystal:HT1, Sword:LT2)">
+    <button class="btn" onclick="addPlayer()">Добавить игрока</button>
+</div>
+
+<div id="players-list"></div>
+
+<script>
+    let players = JSON.parse(localStorage.getItem('rq_players')) || [];
+
+    function openAdmin() {
+        let pass = prompt("Введите пароль:");
+        if (pass === "675242YEBOK") {
+            document.getElementById('admin-panel').style.display = 'block';
+        } else {
+            alert("Неверный пароль!");
+        }
+    }
+
+    function addPlayer() {
+        let name = document.getElementById('pName').value;
+        let tiers = document.getElementById('pTiers').value;
+        players.push({ name, tiers });
+        localStorage.setItem('rq_players', JSON.stringify(players));
+        render();
+    }
+
+    function render() {
+        let list = document.getElementById('players-list');
+        list.innerHTML = players.map(p => `
+            <div class="tier-row">
+                <div class="player-name">${p.name}</div>
+                <div>${p.tiers.split(',').map(t => `<span class="tier-badge">${t.trim()}</span>`).join('')}</div>
+            </div>
+        `).join('');
+    }
+
+    render();
+</script>
+</body>
+</html>
